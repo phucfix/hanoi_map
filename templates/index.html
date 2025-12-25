@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <div>
+        <h2>Search OSM objects by name or type</h2>
+
+        <form action="/search" method="get">
+            <input autocomplete="off" autofocus name="q" placeholder="Search key" type="text">
+            <button type="submit">Search</button>
+        </form>
+
+
+    </div>
+
+    <div>
+        <h2>Get Route infomation</h2>
+
+        <form action="/route" method="get">
+            <input autocomplete="off" autofocus name="source" placeholder="Source" type="text">
+            <input autocomplete="off" autofocus name="destination" placeholder="Destination" type="text">
+            <button type="submit">Route</button>
+        </form>
+
+    </div>
+{% endblock %}

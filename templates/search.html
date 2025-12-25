@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+    <div>
+        <h2>Result</h2>
+
+        {% for entry in data %}
+            <div>{{ entry }} </div>
+            <br>
+            <div>Name: {{ entry.name }}</div>
+            <div>Display name: {{ entry.display_name }}</div>
+            <div>long: {{ entry.lon }}, lat: {{ entry.lat }}</div>
+        {% endfor %}
+
+    </div>
+
+{% endblock %}
