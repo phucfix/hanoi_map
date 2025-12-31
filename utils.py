@@ -1,11 +1,12 @@
-from pyrosm import OSM
-
 # To find the bbox of pbf file, using the cmd tool osmium
 # Ex: osmium fileinfo hanoi.pbf --extended
 hanoi_bounds = [
     [105.0270996, 20.2769068],
     [106.7530801, 21.6373892]
 ]
+
+def get_hanoi_bbox():
+    return hanoi_bounds
 
 def find_center_of_bbox(bounds):
     min_lon = bounds[0][0]

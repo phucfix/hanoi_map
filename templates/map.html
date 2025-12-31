@@ -1,117 +1,28 @@
 {% extends "layout.html" %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}">
-    <script src="https://unpkg.com/maplibre-gl@^5.15.0/dist/maplibre-gl.js"></script>
     <link href="https://unpkg.com/maplibre-gl@^5.15.0/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}">
 {% endblock %}
 
 {% block body %}
+    <div id="navigation-input-container">
+        <div id="note-text">Only support for motorcycle</div>
+
+        <div class="input-container">
+            <label for="source">Source:</label><br>
+            <input id="source" autocomplete="off" autofocus placeholder="Source" type="text"><br>
+            <label for="destination">Destination:</label><br>
+            <input id="destination" autocomplete="off" autofocus placeholder="Destination" type="text">
+        </div>
+
+        <div id="search-result-container">
+        </div>
+        <button type="button" id="find-route">Find Route</button>
+    </div>
 
     <div id="map"></div>
-    <script type="module">
-        const map = new maplibregl.Map({
-            container: 'map',
-            style: 'https://api.maptiler.com/maps/openstreetmap/style.json?key=cLEMviA5YyO04j0hkzKT',
-            center: {{ center }},
-            zoom: 12,
-            maxBounds: {{ hanoi_bounds }}
-        });
 
-        /*
-        // Fetch data
-        let response = await fetch('route?source=Facenet&destination=Hồ+Hoàn+Kiếm');
-        let data = await response.json();
-        const points = data.paths[0].points;
-
-        const coords = decodePath(points);
-
-        // Draw routing line
-        map.on('load', () => {
-            map.addSource('route', {
-                'type': 'geojson',
-                'data': {
-                    'type': 'Feature',
-                    'properties': {},
-                    'geometry': {
-                        'type': 'LineString',
-                        'coordinates': coords
-                    }
-                }
-            });
-            
-            // Draw marker for the destination
-            const destination = new maplibregl.Marker().setLngLat(coords[coords.length - 1]).addTo(map)
-
-            // Draw road
-            map.addLayer({
-                'id': 'route',
-                'type': 'line',
-                'source': 'route',
-                'layout': {
-                    'line-join': 'round',
-                    'line-cap': 'round'
-                },
-                'paint': {
-                    'line-color': '#888',
-                    'line-width': 8
-                }
-            });
-        });
-
-        function decodePath(encoded, is3D) {
-            // var start = new Date().getTime();
-            var len = encoded.length;
-            var index = 0;
-            var array = [];
-            var lat = 0;
-            var lng = 0;
-            var ele = 0;
-
-            while (index < len) {
-                var b;
-                var shift = 0;
-                var result = 0;
-                do {
-                    b = encoded.charCodeAt(index++) - 63;
-                    result |= (b & 0x1f) << shift;
-                    shift += 5;
-                } while (b >= 0x20);
-                var deltaLat = ((result & 1) ? ~(result >> 1) : (result >> 1));
-                lat += deltaLat;
-
-                shift = 0;
-                result = 0;
-                do {
-                    b = encoded.charCodeAt(index++) - 63;
-                    result |= (b & 0x1f) << shift;
-                    shift += 5;
-                } while (b >= 0x20);
-                var deltaLon = ((result & 1) ? ~(result >> 1) : (result >> 1));
-                lng += deltaLon;
-
-                if (is3D) {
-                    // elevation
-                    shift = 0;
-                    result = 0;
-                    do
-                    {
-                        b = encoded.charCodeAt(index++) - 63;
-                        result |= (b & 0x1f) << shift;
-                        shift += 5;
-                    } while (b >= 0x20);
-                    var deltaEle = ((result & 1) ? ~(result >> 1) : (result >> 1));
-                    ele += deltaEle;
-                    array.push([lng * 1e-5, lat * 1e-5, ele / 100]);
-                } else
-                    array.push([lng * 1e-5, lat * 1e-5]);
-            }
-            // var end = new Date().getTime();
-            // console.log("decoded " + len + " coordinates in " + ((end - start) / 1000) + "s");
-            return array;
-        }
-        */
-
-    </script>
-
+    <script type="module" src="{{ url_for('static', filename='js/map.js') }}"></script>
+    <script src="https://unpkg.com/maplibre-gl@^5.15.0/dist/maplibre-gl.js"></script>
 {% endblock %}

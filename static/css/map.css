@@ -1,3 +1,42 @@
 #map {
     height: 100%;
 }
+
+#navigation-input-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 10px;
+    height: 100%;
+    background-color: white;
+    width: 300px;
+    z-index: 1;
+}
+
+#search-result-container {
+    padding: 10px;
+}
+
+.location-container {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.location-container:hover {
+    background-color: #f2f2f2;
+}
+
+/* Text style */
+.big-text {
+    font-size: 16px;
+}
+
+.medium-text {
+    font-size: 13px;
+}
+
+.small-text {
+    font-size: 11px;
+    color: gray;
+}
+
